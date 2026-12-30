@@ -677,7 +677,7 @@ class PullRequestHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
@@ -701,7 +701,7 @@ class PullRequestHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
@@ -873,7 +873,7 @@ class PullRequestHookTriggerHandlerImplTest {
                 hook,
                 null, true,
                 BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         return buildTriggered;
@@ -920,7 +920,7 @@ class PullRequestHookTriggerHandlerImplTest {
                                 .build())
                         .build(),
                 BuildInstructionFilterType.CI_SKIP, false, BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         return buildTriggered.isSignaled();

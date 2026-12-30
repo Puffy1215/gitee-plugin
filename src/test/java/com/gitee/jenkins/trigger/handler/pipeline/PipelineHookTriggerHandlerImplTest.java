@@ -118,7 +118,7 @@ class PipelineHookTriggerHandlerImplTest {
                 pipelineHook,
                 null, true,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
@@ -146,7 +146,7 @@ class PipelineHookTriggerHandlerImplTest {
                 pipelineHook,
                 null, false,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));

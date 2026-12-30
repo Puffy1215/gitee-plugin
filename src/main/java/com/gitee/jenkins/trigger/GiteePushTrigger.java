@@ -566,7 +566,7 @@ public class GiteePushTrigger extends Trigger<Job<?, ?>> {
         }
 
         pushHookTriggerHandler.handle(job, hook, buildInstructionFilterType, skipLastCommitHasBeenBuild, branchFilter,
-                pullRequestLabelFilter);
+                pullRequestLabelFilter, null);
     }
 
     // executes when the Trigger receives a pull request
@@ -581,7 +581,7 @@ public class GiteePushTrigger extends Trigger<Job<?, ?>> {
             initializeTriggerHandler();
         }
         pullRequestHookTriggerHandler.handle(job, hook, buildInstructionFilterType, skipLastCommitHasBeenBuild,
-                branchFilter, pullRequestLabelFilter);
+                branchFilter, pullRequestLabelFilter, null);
     }
 
     // executes when the Trigger receives a note request
@@ -596,7 +596,7 @@ public class GiteePushTrigger extends Trigger<Job<?, ?>> {
             initializeTriggerHandler();
         }
         noteHookTriggerHandler.handle(job, hook, buildInstructionFilterType, skipLastCommitHasBeenBuild, branchFilter,
-                pullRequestLabelFilter);
+                pullRequestLabelFilter, null);
     }
 
     // executes when the Trigger receives a pipeline event
@@ -605,7 +605,7 @@ public class GiteePushTrigger extends Trigger<Job<?, ?>> {
             initializeTriggerHandler();
         }
         pipelineTriggerHandler.handle(job, hook, buildInstructionFilterType, skipLastCommitHasBeenBuild, branchFilter,
-                pullRequestLabelFilter);
+                pullRequestLabelFilter, null);
     }
 
     private void initializeTriggerHandler() {

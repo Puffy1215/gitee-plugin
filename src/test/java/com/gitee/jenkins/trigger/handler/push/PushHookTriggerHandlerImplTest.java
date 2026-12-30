@@ -85,7 +85,7 @@ class PushHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null));
+                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(false));
@@ -148,7 +148,7 @@ class PushHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null));
+                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
@@ -217,7 +217,7 @@ class PushHookTriggerHandlerImplTest {
                 pushHookBuilder.build(),
                 null, true,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null));
+                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null), null);
         pushHookTriggerHandler.handle(
                 project,
                 pushHookBuilder
@@ -226,7 +226,7 @@ class PushHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null));
+                PullRequestLabelFilterFactory.newPullRequestLabelFilter(null), null);
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
         assertThat(buildCount.intValue(), is(2));

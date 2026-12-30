@@ -90,7 +90,7 @@ class NoteHookTriggerHandlerImplTest {
                         .build(),
                 null, true,
                 BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(false));
@@ -183,7 +183,7 @@ class NoteHookTriggerHandlerImplTest {
                                 .build())
                 .build(),
                 null, false, BranchFilterFactory.newBranchFilter(branchFilterConfig().build(BranchFilterType.All)),
-                newPullRequestLabelFilter(null));
+                newPullRequestLabelFilter(null), null);
 
         buildTriggered.block(10000);
         assertThat(buildTriggered.isSignaled(), is(true));
